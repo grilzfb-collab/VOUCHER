@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Naikin Rasa - Digital Voucher</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- BoxIcons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class='bx bxs-rocket logo-icon'></i>
+                <h1>Naikin Rasa</h1>
+            </div>
+            <p class="subtitle">Bantu UMKM, Dapet Bonus!</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content-area" id="main-content">
+            <!-- View: Customer (Klaim Voucher) -->
+            <section id="view-customer" class="view active">
+                <div class="card premium-card">
+                    <div class="card-badge">PROMO MINGGU INI</div>
+                    <img src="https://images.unsplash.com/photo-1627505367808-8e65e8a5b28d?q=80&w=600&auto=format&fit=crop" alt="Bakmi Pak Nur" class="promo-image">
+                    
+                    <div class="card-body">
+                        <h2>🍜 Bakmi Ayam Lezat Pak Nur</h2>
+                        <p class="promo-desc">Tambah <strong>Rp3.000</strong> aja, langsung dapet <strong>Fruit Tea Buah Asli Segar! 🥤</strong></p>
+                        
+                        <div class="urgency-banner">
+                            <i class='bx bx-time-five'></i>
+                            <span>Berlaku hanya sampai <strong>Minggu, 12 Juli 2026</strong></span>
+                        </div>
+
+                        <!-- Before Claim -->
+                        <div id="claim-section">
+                            <p class="instruction">Bantu Pak Nur laris manis hari ini!</p>
+                            <button id="btn-claim" class="btn btn-primary btn-glow">
+                                <span>Ambil Voucher Sekarang</span>
+                                <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </div>
+
+                        <!-- After Claim (Voucher Display) -->
+                        <div id="voucher-display" class="hidden">
+                            <div class="voucher-ticket">
+                                <div class="ticket-header">
+                                    <span class="status-badge" id="voucher-status-badge">Valid ✅</span>
+                                    <span class="voucher-code" id="display-voucher-code">NR-XXXXX</span>
+                                </div>
+                                <div class="qr-placeholder">
+                                    <!-- A static QR image for MVP visualization -->
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=NR-VOUCHER" alt="QR Code" id="qr-image">
+                                </div>
+                                <p class="instruction-small">Tunjukkan kode atau QR ini ke Pak Nur saat membayar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Merchant (Redeem Voucher) -->
+            <section id="view-merchant" class="view hidden">
+                <div class="card merchant-card">
+                    <div class="merchant-header">
+                        <i class='bx bx-store-alt'></i>
+                        <h2>Mode Penjual (Pak Nur)</h2>
+                    </div>
+                    <p class="merchant-desc">Masukkan kode voucher dari pelanggan atau scan QR mereka.</p>
+                    
+                    <div class="input-group">
+                        <input type="text" id="input-merchant-code" placeholder="Contoh: NR-58391" autocomplete="off">
+                    </div>
+                    
+                    <button id="btn-redeem" class="btn btn-secondary">
+                        <i class='bx bx-check-circle'></i> Redeem Voucher
+                    </button>
+
+                    <div id="merchant-message" class="message hidden"></div>
+                    
+                    <div class="merchant-stats">
+                        <div class="stat-box">
+                            <span class="stat-value" id="merchant-today-count">0</span>
+                            <span class="stat-label">Voucher Hari Ini</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-value" id="merchant-today-money">Rp0</span>
+                            <span class="stat-label">Total Cair</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Admin (Dashboard) -->
+            <section id="view-admin" class="view hidden">
+                <div class="card admin-card">
+                    <div class="admin-header">
+                        <i class='bx bxs-dashboard'></i>
+                        <h2>Admin Dashboard</h2>
+                    </div>
+                    <p class="admin-desc">Rekapitulasi Voucher Naikin Rasa</p>
+
+                    <div class="admin-summary">
+                        <div class="summary-card total-redeemed">
+                            <i class='bx bx-receipt'></i>
+                            <div class="summary-info">
+                                <span class="summary-val" id="admin-total-redeemed">0</span>
+                                <span class="summary-lbl">Total Voucher Digunakan</span>
+                            </div>
+                        </div>
+                        <div class="summary-card total-payout">
+                            <i class='bx bx-money'></i>
+                            <div class="summary-info">
+                                <span class="summary-val" id="admin-total-payout">Rp0</span>
+                                <span class="summary-lbl">Total Tagihan (Rp10k/Voucher)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-list-container">
+                        <h3>Riwayat Redeem</h3>
+                        <ul id="admin-history-list" class="history-list">
+                            <li class="empty-state">Belum ada voucher yang diredeem.</li>
+                        </ul>
+                    </div>
+                    
+                    <button id="btn-reset-data" class="btn btn-danger btn-outline" style="margin-top: 20px;">
+                        <i class='bx bx-trash'></i> Reset Data (Testing)
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="view-customer">
+                <i class='bx bx-gift'></i>
+                <span>Pelanggan</span>
+            </button>
+            <button class="nav-item" data-target="view-merchant">
+                <i class='bx bx-store'></i>
+                <span>Pak Nur</span>
+            </button>
+            <button class="nav-item" data-target="view-admin">
+                <i class='bx bxs-pie-chart-alt-2'></i>
+                <span>Admin</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
